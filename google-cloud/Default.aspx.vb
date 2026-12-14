@@ -104,10 +104,8 @@ Partial Class GoogleCloud_Default
                     mM.IsBodyHtml = True
                     mM.Priority = MailPriority.High
                     Dim sC As SmtpClient
-                    sC = New SmtpClient("smtp.gmail.com")
+                    sC = New SmtpClient("smtp-relay.gmail.com")
                     sC.UseDefaultCredentials = False
-                    sC.Credentials = New NetworkCredential("noreply@persistec.com", "")
-
                     sC.EnableSsl = True
                     sC.Port = 587
                     sC.Send(mM)
