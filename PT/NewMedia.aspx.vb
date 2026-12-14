@@ -31,7 +31,7 @@ Partial Class PT_NewMedia
 
             Try
                 Dim mM As New MailMessage
-                mM.From = New MailAddress(txt_email.Text)
+                mM.From = New MailAddress("noreply@persistec.com")
                 mM.To.Add("info@persistec.com")
 
                 mM.Subject = "PEDIDO DE ORÇAMENTO - PERSISTECH"
@@ -58,11 +58,10 @@ Partial Class PT_NewMedia
                 mM.IsBodyHtml = True
                 mM.Priority = MailPriority.High
                 Dim sC As SmtpClient
-                sC = New SmtpClient("relay-hosting.secureserver.net")
-                'sC.UseDefaultCredentials = False
-                'sC.Credentials = New NetworkCredential("noreply@persistec.com", "")
-                'sC.EnableSsl = True
-                sC.Port = 25
+                sC = New SmtpClient("smtp-relay.gmail.com")
+                sC.UseDefaultCredentials = False
+                sC.EnableSsl = True
+                sC.Port = 587
                 sC.Send(mM)
 
 

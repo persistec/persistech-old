@@ -34,7 +34,7 @@ Partial Class EN_Contatos
 
             Try
                 Dim mM As New MailMessage
-                mM.From = New MailAddress(txt_email.Text)
+                mM.From = New MailAddress("noreply@persistec.com")
                 mM.To.Add("info@persistec.com")
 
                 mM.Subject = "Pedido de Informação"
@@ -51,9 +51,8 @@ Partial Class EN_Contatos
                 mM.IsBodyHtml = True
                 mM.Priority = MailPriority.High
                 Dim sC As SmtpClient
-                sC = New SmtpClient("smtp.gmail.com")
+                sC = New SmtpClient("smtp-relay.gmail.com")
                 sC.UseDefaultCredentials = False
-                sC.Credentials = New NetworkCredential("noreply@persistec.com", "")
                 sC.EnableSsl = True
                 sC.Port = 587
                 sC.Send(mM)
@@ -83,7 +82,7 @@ Partial Class EN_Contatos
 
             Try
                 Dim mM As New MailMessage
-                mM.From = New MailAddress(txt_email.Text)
+                mM.From = New MailAddress("noreply@persistec.com")
                 mM.To.Add("mail@primeway.pt")
 
                 mM.Subject = "Pedido de Informação - Persistec.com"
@@ -125,7 +124,7 @@ Partial Class EN_Contatos
 
             Try
                 Dim mM As New MailMessage
-                mM.From = New MailAddress(txt_news_email.Text)
+                mM.From = New MailAddress("noreply@persistec.com")
                 mM.To.Add("newsletter@persistec.com")
 
                 mM.Subject = "Subscribe"
@@ -141,11 +140,10 @@ Partial Class EN_Contatos
                 mM.Priority = MailPriority.High
 
                 Dim sC As SmtpClient
-                sC = New SmtpClient("relay-hosting.secureserver.net")
-                'sC.UseDefaultCredentials = False
-                'sC.Credentials = New NetworkCredential("noreply@persistec.com", "")
-                'sC.EnableSsl = True
-                sC.Port = 25
+                sC = New SmtpClient("smtp-relay.gmail.com")
+                sC.UseDefaultCredentials = False
+                sC.EnableSsl = True
+                sC.Port = 587
                 sC.Send(mM)
 
 
